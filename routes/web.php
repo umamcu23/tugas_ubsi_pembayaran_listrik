@@ -12,7 +12,7 @@ Route::prefix('admin')->group(function () {
 
 /* ================= ADMIN PROTECTED ================= */
 Route::prefix('admin')
-    ->middleware('auth:admin')
+    ->middleware('admin')
     ->group(function () {
 
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');

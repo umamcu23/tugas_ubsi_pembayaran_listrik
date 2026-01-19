@@ -23,9 +23,25 @@ class PelangganController extends Controller
         return DataTables::of(Pelanggan::with('tarif'))
             ->addIndexColumn()
             ->addColumn('aksi', function ($row) {
+
                 return '
-                    <button class="btn btn-sm btn-warning" onclick="edit('.$row->id_pelanggan.')">Edit</button>
-                    <button class="btn btn-sm btn-danger" onclick="hapus('.$row->id_pelanggan.')">Hapus</button>
+                    <div class="d-flex justify-content-center gap-1">
+                        <button class="btn btn-sm btn-warning"
+                                onclick="edit('.$row->id_pelanggan.')"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="top"
+                                title="Edit Data Pelanggan">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-danger"
+                                onclick="hapus('.$row->id_pelanggan.')"
+                                data-bs-toggle="tooltip"
+                                data-bs-placement="top"
+                                title="Hapus Data Pelanggan">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
                 ';
             })
             ->rawColumns(['aksi'])

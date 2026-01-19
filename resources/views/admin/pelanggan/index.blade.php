@@ -2,44 +2,105 @@
 
 @section('title','Data Pelanggan')
 
-@section('content') <button class="btn btn-primary mb-3" onclick="tambah()">Tambah Pelanggan</button>
+@section('content') 
 
-<div class="card shadow-sm">
-    <div class="card-header bg-primary text-white">
-        <h5 class="mb-0">Data Pelanggan</h5>
+<div class="card shadow-lg border-0">
+    <!-- Header -->
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <div>
+            <span class="badge bg-white text-primary shadow-sm mb-1">
+                <i class="bi bi-database-fill me-1"></i>
+                Master Pelanggan
+            </span>
+
+            <h5 class="mb-0 fw-semibold">
+                <i class="bi bi-people-fill me-2"></i>
+                Data Pelanggan
+            </h5>
+            <small class="text-white-50">
+                Daftar pelanggan terdaftar beserta informasi tarif dan KWH
+            </small>
+        </div>
+
+        <!-- KONTRAS TEPAT -->
+        <button class="btn btn-light btn-sm d-flex align-items-center gap-1 shadow-sm"
+                onclick="tambah()"
+                title="Tambah data pelanggan">
+            <i class="bi bi-plus-circle text-primary"></i>
+            <span class="text-primary fw-semibold d-none d-md-inline">Tambah</span>
+        </button>
     </div>
 
+    <!-- Body -->
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-bordered table-striped table-hover align-middle w-100" id="tabel">
-                <thead class="table-light">
+            <table class="table table-bordered table-hover align-middle w-100" id="tabel">
+                <thead class="table-light text-center">
                     <tr>
                         <th width="5%">No</th>
-                        <th>Username</th>
-                        <th>No KWH</th>
-                        <th>Nama</th>
-                        <th>Tarif</th>
-                        <th width="15%">Aksi</th>
+                        <th>
+                            <i class="bi bi-person-circle me-1"></i>
+                            Username
+                        </th>
+                        <th>
+                            <i class="bi bi-lightning-charge-fill text-warning me-1"></i>
+                            No KWH
+                        </th>
+                        <th>
+                            <i class="bi bi-card-text me-1"></i>
+                            Nama Pelanggan
+                        </th>
+                        <th>
+                            <i class="bi bi-cash-coin text-success me-1"></i>
+                            Tarif
+                        </th>
+                        <th width="15%" class="text-center">
+                            <i class="bi bi-gear-fill me-1"></i>
+                            Aksi
+                        </th>
                     </tr>
                 </thead>
+                <tbody>
+                    <!-- DataTables -->
+                </tbody>
             </table>
         </div>
     </div>
+
+    <!-- Footer -->
+    <div class="card-footer text-muted small text-end">
+        <i class="bi bi-clock-history me-1"></i>
+        Data diperbarui secara realtime
+    </div>
 </div>
 
+<!-- MODAL DATA PELANGGAN -->
+<div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg">
 
-<!-- MODAL -->
-<div class="modal fade" id="modal" tabindex="-1">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content">
-
+      <!-- Header -->
       <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title">
-            <i class="bi bi-people"></i> Form Data Pelanggan
-        </h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
+        <div>
+            <!-- INFO LABEL -->
+            <span class="badge bg-white text-primary shadow-sm mb-1">
+                <i class="bi bi-database-fill me-1"></i>
+                Master Pelanggan
+            </span>
 
+            <h5 class="modal-title mb-0 fw-semibold">
+                <i class="bi bi-people-fill me-2"></i>
+                Form Data Pelanggan
+            </h5>
+            <small class="text-white-50">
+                Tambah atau ubah data pelanggan
+            </small>
+        </div>
+
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    </div>
+
+      <!-- Body -->
       <div class="modal-body">
         <input type="hidden" id="id">
 
@@ -47,45 +108,64 @@
 
           <!-- Username -->
           <div class="col-md-6">
-            <label class="form-label">Username</label>
+            <label class="form-label fw-semibold">
+                <i class="bi bi-person-circle me-1"></i>
+                Username
+            </label>
             <input type="text" class="form-control" id="username">
-            <small class="text-muted">Digunakan untuk login pelanggan</small>
+            <small class="text-muted">
+                Digunakan sebagai akun login pelanggan
+            </small>
           </div>
 
           <!-- Password -->
           <div class="col-md-6">
-            <label class="form-label">
+            <label class="form-label fw-semibold">
+                <i class="bi bi-key-fill me-1"></i>
                 Password
-                <span id="infoPassword" class="text-muted">
+                <span id="infoPassword" class="text-muted fw-normal">
                     (kosongkan jika tidak diubah)
                 </span>
             </label>
             <input type="password" class="form-control" id="password">
-
           </div>
 
           <!-- Nomor KWH -->
           <div class="col-md-6">
-            <label class="form-label">Nomor KWH</label>
+            <label class="form-label fw-semibold">
+                <i class="bi bi-lightning-charge-fill text-warning me-1"></i>
+                Nomor KWH
+            </label>
             <input type="text" class="form-control" id="nomor_kwh">
-            <small class="text-muted">Nomor meter pelanggan</small>
+            <small class="text-muted">
+                Nomor meter listrik pelanggan
+            </small>
           </div>
 
-          <!-- Nama -->
+          <!-- Nama Pelanggan -->
           <div class="col-md-6">
-            <label class="form-label">Nama Pelanggan</label>
+            <label class="form-label fw-semibold">
+                <i class="bi bi-card-text me-1"></i>
+                Nama Pelanggan
+            </label>
             <input type="text" class="form-control" id="nama_pelanggan">
           </div>
 
           <!-- Alamat -->
           <div class="col-12">
-            <label class="form-label">Alamat Lengkap</label>
+            <label class="form-label fw-semibold">
+                <i class="bi bi-geo-alt-fill me-1"></i>
+                Alamat Lengkap
+            </label>
             <textarea class="form-control" id="alamat" rows="2"></textarea>
           </div>
 
           <!-- Tarif -->
           <div class="col-md-6">
-            <label class="form-label">Tarif Listrik</label>
+            <label class="form-label fw-semibold">
+                <i class="bi bi-cash-coin text-success me-1"></i>
+                Tarif Listrik
+            </label>
             <select id="id_tarif" class="form-select">
                 <option value="">-- Pilih Tarif --</option>
                 @foreach($tarif as $t)
@@ -99,12 +179,13 @@
         </div>
       </div>
 
-      <div class="modal-footer">
+      <!-- Footer -->
+      <div class="modal-footer bg-light">
         <button class="btn btn-secondary" data-bs-dismiss="modal">
-            <i class="bi bi-x-circle"></i> Batal
+            <i class="bi bi-x-circle me-1"></i> Batal
         </button>
-        <button class="btn btn-success" onclick="simpan()">
-            <i class="bi bi-save"></i> Simpan Data
+        <button class="btn btn-primary" onclick="simpan()">
+            <i class="bi bi-save me-1"></i> Simpan Data
         </button>
       </div>
 
@@ -244,5 +325,11 @@ function simpan(){
 
 </script>
 
-
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+        new bootstrap.Tooltip(el)
+    })
+})
+</script>
 @endpush
