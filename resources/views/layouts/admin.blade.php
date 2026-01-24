@@ -127,32 +127,74 @@
         </h5>
 
         <ul class="nav nav-pills flex-column gap-2">
+
+            {{-- Dashboard --}}
             <li class="nav-item">
-                <a href="{{ route('admin.dashboard') }}" class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                <a href="{{ route('admin.dashboard') }}"
+                class="nav-link d-flex align-items-center gap-2
+                {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <i class="bi bi-speedometer2 fs-5"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
+
+            {{-- MASTER --}}
+            <li class="nav-item mt-3 text-white-50 fw-semibold small text-uppercase">
+                Master
+            </li>
+
             <li class="nav-item">
-                <a href="{{ route('admin.pelanggan.index') }}" class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.pelanggan.index') }}"
+                class="nav-link d-flex align-items-center gap-2
+                {{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}">
                     <i class="bi bi-people-fill fs-5"></i>
                     <span>Pelanggan</span>
                 </a>
             </li>
+
             <li class="nav-item">
-                <a href="{{ route('admin.tarif.index') }}" class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.tarif.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.tarif.index') }}"
+                class="nav-link d-flex align-items-center gap-2
+                {{ request()->routeIs('admin.tarif.*') ? 'active' : '' }}">
                     <i class="bi bi-lightning-fill fs-5"></i>
                     <span>Tarif</span>
                 </a>
             </li>
+
+            {{-- TRANSAKSI --}}
+            <li class="nav-item mt-3 text-white-50 fw-semibold small text-uppercase">
+                Transaksi
+            </li>
+
             <li class="nav-item">
-                <a href="#" class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.tagihan.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.penggunaan.index') }}"
+                class="nav-link d-flex align-items-center gap-2
+                {{ request()->routeIs('admin.penggunaan.*') ? 'active' : '' }}">
+                    <i class="bi bi-speedometer fs-5"></i>
+                    <span>Penggunaan</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('admin.tagihan.index') }}"
+                class="nav-link d-flex align-items-center gap-2
+                {{ request()->routeIs('admin.tagihan.*') ? 'active' : '' }}">
                     <i class="bi bi-receipt fs-5"></i>
                     <span>Tagihan</span>
                 </a>
             </li>
 
-            <li class="nav-item mt-3">
+            <li class="nav-item">
+                <a href="{{ route('admin.pembayaran.index') }}"
+                class="nav-link d-flex align-items-center gap-2
+                {{ request()->routeIs('admin.pembayaran.*') ? 'active' : '' }}">
+                    <i class="bi bi-cash-stack fs-5"></i>
+                    <span>Riwayat Pembayaran</span>
+                </a>
+            </li>
+
+            {{-- LOGOUT --}}
+            <li class="nav-item mt-4">
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
                     <button class="btn btn-light w-100 d-flex align-items-center gap-2 shadow-sm">
@@ -161,7 +203,10 @@
                     </button>
                 </form>
             </li>
+
         </ul>
+
+
     </div>
 
     <!-- CONTENT -->

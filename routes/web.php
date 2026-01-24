@@ -1,13 +1,17 @@
 <?php
 use App\Http\Controllers\Auth\AdminAuthController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\PelangganAuthController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\TarifController;
+use App\Http\Controllers\Admin\TagihanController;
+use App\Http\Controllers\Admin\PembayaranController;
+use App\Http\Controllers\Admin\PenggunaanController;
 
 /* ================= ADMIN AUTH (TANPA MIDDLEWARE) ================= */
-Route::prefix('admin')->group(function () {
-    Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('admin.login.form');
-    Route::post('/login', [AdminAuthController::class, 'login'])->name('admin.login');
+Route::prefix('/')->group(function () {
+    Route::get('/', [AdminAuthController::class, 'showLogin'])->name('admin.login.form');
+    Route::post('/', [AdminAuthController::class, 'login'])->name('admin.login');
 
 });
 
@@ -18,9 +22,7 @@ Route::prefix('admin')
 
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
-    Route::get('/dashboard', function () {
-        return view('auth.admin.dashboard');
-    })->name('admin.dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
     // CRUD Pelanggan
     Route::get('/pelanggan', [PelangganController::class, 'index'])->name('admin.pelanggan.index');
@@ -37,13 +39,36 @@ Route::prefix('admin')
     Route::get('/tarif/{id}', [TarifController::class, 'edit'])->name('admin.tarif.edit');
     Route::put('/tarif/update/{id}', [TarifController::class, 'update'])->name('admin.tarif.update');
     Route::delete('/tarif/{id}', [TarifController::class, 'destroy'])->name('admin.tarif.destroy');
+
+
+    // CRUD Penggunaan
+    Route::get('/penggunaan', [PenggunaanController::class, 'index'])->name('admin.penggunaan.index');
+    Route::get('/penggunaan/data', [PenggunaanController::class, 'data'])->name('admin.penggunaan.data');
+    Route::post('/penggunaan', [PenggunaanController::class, 'store'])->name('admin.penggunaan.store');
+    Route::get('/penggunaan/{id}', [PenggunaanController::class, 'edit'])->name('admin.penggunaan.edit');
+    Route::put('/penggunaan/update/{id}', [PenggunaanController::class, 'update'])->name('admin.penggunaan.update');
+    Route::delete('/penggunaan/{id}', [PenggunaanController::class, 'destroy'])->name('admin.penggunaan.destroy');
+
+
+    // CRUD Tagihan
+    Route::post('/tagihan/bayar/{id}', [TagihanController::class, 'bayar']);
+    Route::get('/tagihan', [TagihanController::class, 'index'])->name('admin.tagihan.index');
+    Route::get('/tagihan/data', [TagihanController::class, 'data'])->name('admin.tagihan.data');
+    Route::get('/tagihan/{id}', [TagihanController::class, 'show']);
+    Route::post('/tagihan', [TagihanController::class, 'store'])->name('admin.tagihan.store');
+    Route::get('/tagihan/{id}', [TagihanController::class, 'edit'])->name('admin.tagihan.edit');
+    Route::put('/tagihan/update/{id}', [TagihanController::class, 'update'])->name('admin.tagihan.update');
+    Route::delete('/tagihan/{id}', [TagihanController::class, 'destroy'])->name('admin.tagihan.destroy');
+
+
+    // CRUD Pembayaran
+    Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('admin.pembayaran.index');
+    Route::get('/pembayaran/data', [PembayaranController::class, 'data'])->name('admin.pembayaran.data');
+    Route::get('/pembayaran/cetak/{id}', [PembayaranController::class, 'cetak'])->name('admin.pembayaran.cetak');
+    Route::post('/pembayaran', [PembayaranController::class, 'store'])->name('admin.pembayaran.store');
+    Route::get('/pembayaran/{id}', [PembayaranController::class, 'edit'])->name('admin.pembayaran.edit');
+    Route::put('/pembayaran/update/{id}', [PembayaranController::class, 'update'])->name('admin.pembayaran.update');
+    Route::delete('/pembayaran/{id}', [PembayaranController::class, 'destroy'])->name('admin.pembayaran.destroy');
+
 });
 
-
-/* ================= PELANGGAN ================= */
-Route::get('/login', [PelangganAuthController::class, 'showLogin'])->name('pelanggan.login.form');
-Route::post('/login', [PelangganAuthController::class, 'login'])->name('pelanggan.login');
-Route::post('/logout', [PelangganAuthController::class, 'logout'])->name('pelanggan.logout');
-Route::middleware('auth:pelanggan')->get('/dashboard', function () {
-    return view('auth.pelanggan.dashboard');
-})->name('pelanggan.dashboard');

@@ -9,7 +9,7 @@
         <div>
             <span class="badge bg-white text-primary shadow-sm mb-1">
                 <i class="bi bi-database-fill me-1"></i>
-                Master Data
+                Master Data Tarif
             </span>
 
             <h5 class="mb-0 fw-semibold">
