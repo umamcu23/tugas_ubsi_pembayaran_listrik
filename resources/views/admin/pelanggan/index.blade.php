@@ -27,7 +27,7 @@
                 onclick="tambah()"
                 title="Tambah data pelanggan">
             <i class="bi bi-plus-circle text-primary"></i>
-            <span class="text-primary fw-semibold d-none d-md-inline">Tambah</span>
+            <span class="text-primary fw-semibold d-none d-md-inline">Tambah Pelanggan</span>
         </button>
     </div>
 

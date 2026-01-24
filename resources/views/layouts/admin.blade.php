@@ -122,9 +122,9 @@
 
     <!-- SIDEBAR -->
     <div class="sidebar p-3">
-        <h5 class="mb-4 text-white fw-bold text-uppercase">
-            ⚡ Admin Listrik
-        </h5>
+        <h3 class="mb-4 text-white fw-bold text-uppercase">
+            ⚡ Listrik App
+        </h3>
 
         <ul class="nav nav-pills flex-column gap-2">
 

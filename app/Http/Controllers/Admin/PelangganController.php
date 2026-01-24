@@ -14,7 +14,7 @@ class PelangganController extends Controller
 {
     public function index()
     {
-        $tarif = Tarif::all();
+        $tarif = Tarif::orderBy('tarifperkwh','asc')->orderBy('daya','asc')->get();
         return view('admin.pelanggan.index', compact('tarif'));
     }
 
