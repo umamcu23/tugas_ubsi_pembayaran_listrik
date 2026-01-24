@@ -161,7 +161,7 @@
           </div>
 
           <!-- Tarif -->
-          <div class="col-md-6">
+          <div class="col-md-12">
             <label class="form-label fw-semibold">
                 <i class="bi bi-cash-coin text-success me-1"></i>
                 Tarif Listrik

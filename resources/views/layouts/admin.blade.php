@@ -140,7 +140,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.tarif.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.tarif.index') }}" class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('admin.tarif.*') ? 'active' : '' }}">
                     <i class="bi bi-lightning-fill fs-5"></i>
                     <span>Tarif</span>
                 </a>

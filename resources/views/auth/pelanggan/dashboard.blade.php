@@ -6,7 +6,6 @@
 
 <div class="row g-4">
 
-```
 <div class="col-md-4">
     <div class="card shadow-sm">
         <div class="card-body text-center">
@@ -36,7 +35,6 @@
         </div>
     </div>
 </div>
-```
 
 </div>
 @endsection
